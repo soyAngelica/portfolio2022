@@ -1,8 +1,14 @@
 import Pic from "@assets/img/pic1.png";
 import { FaHome } from "react-icons/fa";
+import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 
-const Header = () => {
+type HeaderProps = {
+  showResume?: boolean;
+  actions?: ReactNode;
+};
+
+const Header = ({ showResume = true, actions }: HeaderProps) => {
   const location = useLocation();
 
   return (
@@ -28,7 +34,7 @@ const Header = () => {
           </figcaption>
         </div>
       </figure>
-      <div className="md:flex justify-between">
+      <div className="md:flex justify-between items-start gap-3">
         {location.pathname !== "/" && (
           <a
             href="/"
@@ -38,17 +44,20 @@ const Header = () => {
             Home
           </a>
         )}
-        <button className="cursor-pointer flex center gap-2 border-gray-300 hover:border-teal rounded-full px-4 py-4 h-10 items-center">
-          <div className="w-[10px] h-[10px] bg-emerald-700 rounded-full animate-pulse"></div>
-          <a
-            className="text-[14px] leading-[18px] sm:text-base sm:leading-6"
-            href="/docs/Angelica-Aguilar-Frontend-Engineer-CV-2026.pdf"
-            target="_blank"
-            download
-          >
-            Download resume
-          </a>
-        </button>
+        {actions}
+        {showResume && (
+          <button className="cursor-pointer flex center gap-2 border-gray-300 hover:border-teal rounded-full px-4 py-4 h-10 items-center">
+            <div className="w-[10px] h-[10px] bg-emerald-700 rounded-full animate-pulse"></div>
+            <a
+              className="text-[14px] leading-[18px] sm:text-base sm:leading-6"
+              href="/docs/Angelica-Aguilar-Frontend-Engineer-CV-2026.pdf"
+              target="_blank"
+              download
+            >
+              Download resume
+            </a>
+          </button>
+        )}
       </div>
     </div>
   );

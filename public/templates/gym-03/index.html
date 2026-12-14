@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Name · Coaching</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: dark by default; .theme-light swaps surfaces ---------- */
+:root{
+  --red:#20AD96;               /* accent (name shared with the customizer used in templates 01/02) */
+  --red-dark:#178A78;
+  --on-accent:#FFFFFF;
+  --bg:#12131A;
+  --bg-2:#181A23;
+  --surface:#1E202B;
+  --title:#FFFFFF;
+  --text:#A3A6B4;
+  --line:#2A2D3A;
+  --hero-overlay:rgba(10,11,16,.72);
+  --promo-from:#201C3F;
+  --promo-to:#2B2560;
+  --gold:#F3C26B;
+  --shadow:0 20px 50px rgba(0,0,0,.35);
+  --wrap:1200px;
+}
+body.theme-light{
+  --bg:#FFFFFF;
+  --bg-2:#F6F7FA;
+  --surface:#FFFFFF;
+  --title:#1C1E27;
+  --text:#6B6E7B;
+  --line:#E6E8EE;
+  --promo-from:#EEF1FF;
+  --promo-to:#E3E8FF;
+  --shadow:0 20px 50px rgba(28,30,39,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;position:relative}
+h1,h2,h3,h4{color:var(--title);line-height:1.2;font-weight:700}
+.accent{color:var(--red)}
+section{position:relative;padding:110px 0}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.kicker em{font-style:normal;color:var(--red)}
+.h2{font-size:clamp(32px,4.2vw,48px);font-weight:700;line-height:1.2;margin:10px 0 18px}
+.h2 .light{font-weight:400}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;font-family:inherit;font-weight:600;font-size:15px;color:var(--on-accent);background:var(--red);border:2px solid var(--red);border-radius:5px;text-decoration:none;cursor:pointer;transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.btn:hover{background:transparent;color:var(--red);transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb,var(--red) 30%,transparent)}
+.link{color:var(--red);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;display:inline-flex;gap:8px}
+.link span{transition:transform .25s}
+.link:hover span{transform:translateX(5px)}
+
+/* ---------- Scroll animations ---------- */
+[data-anim]{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-anim="up"]{transform:translateY(40px)}
+[data-anim="left"]{transform:translateX(-60px)}
+[data-anim="right"]{transform:translateX(60px)}
+[data-anim="zoom"]{transform:scale(.88)}
+[data-anim].is-in{opacity:1;transform:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:200}
+@media (prefers-reduced-motion:reduce){[data-anim]{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* ---------- Header ---------- */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,box-shadow .35s,padding .35s;padding:10px 0}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.header.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.15);padding:0}
+.logo{font-size:26px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.logo span{font-weight:300}
+.header.solid .logo{color:var(--title)}
+.menu{display:flex;gap:34px;list-style:none;font-weight:500;font-size:15px}
+.menu a{color:#fff;text-decoration:none;opacity:.9;transition:color .2s,opacity .2s}
+.header.solid .menu a{color:var(--title)}
+.menu a:hover{color:var(--red);opacity:1}
+.header .btn{padding:11px 22px;font-size:14px}
+@media (max-width:960px){.menu{display:none}}
+
+/* ---------- Hero slider ---------- */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#0A0B10;color:#fff;padding:0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+.slide.active{opacity:1;visibility:visible}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.15)}
+.slide.active .slide-bg{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,16,.9) 0%,rgba(10,11,16,.55) 55%,rgba(10,11,16,.25) 100%)}
+.slide .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide .badge{align-self:flex-start;background:var(--gold);color:#2b2100;font-size:13px;font-weight:600;padding:4px 12px;border-radius:3px}
+.slide h1{color:#fff;font-size:clamp(38px,5.4vw,70px);font-weight:700;max-width:760px;margin:22px 0 20px;line-height:1.12}
+.slide p{max-width:520px;color:rgba(255,255,255,.75);font-size:17px;margin-bottom:40px}
+.slide .btn{align-self:flex-start}
+.slide .badge,.slide h1,.slide p,.slide .btn{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.slide.active .badge{opacity:1;transform:none;transition-delay:.3s}
+.slide.active h1{opacity:1;transform:none;transition-delay:.5s}
+.slide.active p{opacity:1;transform:none;transition-delay:.7s}
+.slide.active .btn{opacity:1;transform:none;transition-delay:.9s}
+.slide-count{position:absolute;right:max(24px,calc((100vw - var(--wrap))/2 + 24px));top:50%;transform:translateY(-50%);z-index:5;font-size:64px;font-weight:700;color:#fff;line-height:1}
+.slide-count small{font-size:20px;opacity:.6}
+.slide-nav{position:absolute;left:0;right:0;bottom:110px;z-index:5}
+.slide-nav .wrap{display:flex;align-items:center;gap:22px}
+.slide-bar{flex:1;max-width:320px;height:2px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.slide-bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.slide-bar i.run{animation:bar 6s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.slide-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,border-color .3s}
+.slide-arrow:hover{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+@media (max-width:760px){.slide-count{display:none}}
+
+/* ---------- Funfacts ---------- */
+.facts{background:var(--bg-2);padding:0}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{text-align:center;padding:56px 20px;border-left:1px solid var(--line)}
+.fact:last-child{border-right:1px solid var(--line)}
+.fact svg{width:46px;height:46px;fill:none;stroke:var(--text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 16px;display:block}
+.fact .draw{stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);transition:stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1)}
+.fact.is-in .draw{stroke-dashoffset:0}
+.fact.is-in .draw.late{transition-delay:.4s}
+.fact b{display:block;font-size:44px;font-weight:600;color:var(--red);line-height:1.1}
+.fact span{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.facts-grid{grid-template-columns:1fr 1fr}.fact{border-bottom:1px solid var(--line)}}
+
+/* ---------- Learn / about ---------- */
+.learn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.learn-visual{position:relative;height:560px}
+.dots{position:absolute;left:-40px;top:20px;width:340px;height:340px;border-radius:50%;background-image:radial-gradient(color-mix(in srgb,var(--text) 55%,transparent) 1.6px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);will-change:transform}
+.teal-box{position:absolute;left:8%;right:18%;top:12%;bottom:4%;background:var(--red)}
+.vert-word{position:absolute;left:12%;top:16%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:90px;font-weight:700;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);line-height:1;white-space:nowrap;z-index:1}
+.learn-photo{position:absolute;left:14%;right:12%;top:0;bottom:0;object-fit:cover;width:74%;height:100%;z-index:2;object-position:top;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+.ring{position:absolute;right:10%;top:4%;width:64px;height:64px;border-radius:50%;border:5px solid var(--gold);z-index:3;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.dots-sm{position:absolute;right:4%;bottom:12%;width:120px;height:90px;background-image:radial-gradient(color-mix(in srgb,var(--text) 55%,transparent) 1.6px,transparent 1.8px);background-size:12px 12px;z-index:0}
+.checklist{list-style:none;margin:24px 0 38px;display:grid;gap:12px}
+.checklist li{display:flex;gap:14px;align-items:flex-start;color:var(--title);font-weight:500}
+.checklist li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320AD96' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:none}
+@media (max-width:960px){.learn-grid{grid-template-columns:1fr}.learn-visual{height:460px}}
+
+/* ---------- Classes grid ---------- */
+.classes{background:var(--bg)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 46px}
+.filters button{font:inherit;font-weight:500;font-size:15px;color:var(--text);background:transparent;border:0;padding:6px 4px;margin:0 10px;cursor:pointer;position:relative}
+.filters button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s}
+.filters button.active{color:var(--title)}
+.filters button.active::after,.filters button:hover::after{transform:scaleX(1)}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .4s,box-shadow .4s,opacity .4s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card.hide{display:none}
+.card-ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--red),var(--promo-to))}
+.card-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-ph img{transform:scale(1.08)}
+.price-tag{position:absolute;left:0;bottom:16px;background:var(--red);color:var(--on-accent);font-weight:600;font-size:16px;padding:4px 14px;border-radius:0 4px 4px 0}
+.price-tag small{font-size:11px}
+.card-body{padding:20px 24px 22px}
+.coach-line{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:10px}
+.coach-line i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));flex:none}
+.card h3{font-size:19px;font-weight:600;line-height:1.4;margin-bottom:16px;transition:color .3s}
+.card:hover h3{color:var(--red)}
+.card-meta{display:flex;gap:22px;font-size:14px;padding-top:14px;border-top:1px solid var(--line)}
+.card-meta span{display:inline-flex;align-items:center;gap:6px}
+.card-meta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+@media (max-width:960px){.class-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.class-grid{grid-template-columns:1fr}}
+
+/* ---------- App / booking promo with CSS phones ---------- */
+.promo{background:linear-gradient(120deg,var(--promo-from),var(--promo-to));overflow:hidden}
+.promo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.promo .kicker{color:color-mix(in srgb,var(--title) 75%,transparent)}
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;height:510px;border-radius:38px;background:#0c0d12;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.phone::before{content:"";position:absolute;left:50%;top:12px;width:90px;height:22px;margin-left:-45px;background:#0c0d12;border-radius:0 0 14px 14px;z-index:2}
+.screen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff;color:#1C1E27;position:relative}
+.p1{left:6%;top:30px;transform:rotate(-12deg);animation:ph1 7s ease-in-out infinite}
+.p2{left:44%;top:40px;transform:rotate(8deg);animation:ph2 7s ease-in-out infinite}
+@keyframes ph1{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-14px)}}
+@keyframes ph2{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(8deg) translateY(14px)}}
+.scr-dark{background:linear-gradient(180deg,#1E1A42,#121128);color:#fff;padding:54px 18px 18px}
+.scr-dark h5{font-size:22px;font-style:italic;font-weight:700;line-height:1.15}
+.scr-dark p{font-size:10px;opacity:.7;margin:6px 0 14px}
+.mini-btn{display:inline-block;background:var(--red);color:var(--on-accent);font-size:10px;font-weight:600;padding:6px 12px;border-radius:4px}
+.mini-video{margin-top:20px;height:120px;border-radius:10px;background:linear-gradient(135deg,#fff,#dfe3f3);display:grid;place-items:center}
+.mini-video i{width:44px;height:30px;border-radius:8px;background:#E53935;position:relative}
+.mini-video i::after{content:"";position:absolute;left:18px;top:8px;border:7px solid transparent;border-left:11px solid #fff;border-right:0}
+.mini-rows{margin-top:16px;display:grid;gap:8px}
+.mini-rows span{height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.mini-rows span:nth-child(2){width:70%}
+.scr-light{padding:46px 16px 16px;text-align:center}
+.scr-light .bar{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.circle-ph{width:170px;height:170px;margin:22px auto 14px;border-radius:50%;background:var(--red);position:relative;overflow:hidden}
+.circle-ph::after{content:"";position:absolute;left:-10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--gold)}
+.circle-ph img{width:100%;height:100%;object-fit:cover}
+.scr-light h6{font-size:19px;line-height:1.2;color:#1C1E27}
+.scr-light h6 em{font-style:normal;color:var(--red)}
+.scr-light p{font-size:10px;color:#777;margin:6px 0 12px}
+@media (max-width:960px){.promo-grid{grid-template-columns:1fr}.phones{height:520px}}
+@media (max-width:560px){.phone{width:200px;height:410px}.p2{left:36%}}
+
+/* ---------- Pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:44px 36px;transition:transform .4s,box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+.plan:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--red)}
+.plan h3{font-size:18px;font-weight:600}
+.plan .amount{font-size:56px;font-weight:700;color:var(--title);line-height:1;margin:18px 0 4px}
+.plan .amount sup{font-size:22px;vertical-align:top;position:relative;top:8px}
+.plan ul{list-style:none;margin:26px 0 34px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--red);font-weight:700}
+.plan.featured{background:linear-gradient(160deg,var(--red),var(--red-dark));border-color:transparent;color:color-mix(in srgb,var(--on-accent) 85%,transparent)}
+.plan.featured h3,.plan.featured .amount{color:var(--on-accent)}
+.plan.featured li::before{color:var(--on-accent)}
+.plan.featured .btn{background:var(--on-accent);border-color:var(--on-accent);color:var(--red)}
+.plan .pop{position:absolute;right:-38px;top:22px;transform:rotate(45deg);background:var(--gold);color:#2b2100;font-size:12px;font-weight:600;padding:4px 44px}
+@media (max-width:960px){.plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+
+/* ---------- BMI ---------- */
+.bmi{background:var(--bg-2)}
+.bmi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.bmi-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:40px}
+.bmi-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.bmi-fields label{font-size:13px;font-weight:500;display:block;margin-bottom:6px;color:var(--title)}
+.bmi-fields input{width:100%;font:inherit;font-size:18px;font-weight:600;color:var(--title);background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:12px 14px;outline:none;transition:border-color .3s;-moz-appearance:textfield}
+.bmi-fields input::-webkit-outer-spin-button,.bmi-fields input::-webkit-inner-spin-button{-webkit-appearance:none}
+.bmi-fields input:focus{border-color:var(--red)}
+.bmi-out{margin-top:28px;opacity:.35;transition:opacity .4s}
+.bmi-out.on{opacity:1}
+.bmi-out .val{display:flex;align-items:baseline;justify-content:space-between}
+.bmi-out .val b{font-size:56px;font-weight:700;color:var(--title);line-height:1}
+.bmi-out .val span{font-weight:600;color:var(--red)}
+.gauge{position:relative;height:8px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,#4FA3D1 0 14%,#4CAF50 14% 40%,#F2A93B 40% 60%,#E5452E 60% 100%)}
+.gauge i{position:absolute;top:-8px;left:0;width:4px;height:24px;border-radius:2px;background:var(--title);transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.scale-lbl{display:flex;justify-content:space-between;font-size:12px;margin-top:8px}
+.bmi-note{font-size:13px;margin-top:16px;opacity:.8}
+@media (max-width:960px){.bmi-grid{grid-template-columns:1fr}}
+
+/* ---------- Call-out ---------- */
+.callout{text-align:center;overflow:hidden}
+.callout h2{font-size:clamp(32px,4.6vw,56px);font-weight:400;line-height:1.25;max-width:880px;margin:0 auto 40px}
+.callout h2 b{font-weight:700}
+.callout h2 mark{background:none;color:var(--red);font-weight:700;position:relative}
+.callout h2 mark::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:color-mix(in srgb,var(--red) 22%,transparent);z-index:-1}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;will-change:transform}
+.blob.b1{left:6%;top:20%;width:80px;height:80px;border:6px solid var(--gold)}
+.blob.b2{right:8%;bottom:18%;width:140px;height:140px;background-image:radial-gradient(color-mix(in srgb,var(--text) 55%,transparent) 1.6px,transparent 1.8px);background-size:12px 12px;filter:none}
+.blob.b3{right:16%;top:16%;width:22px;height:22px;background:var(--red)}
+
+/* ---------- Contact + footer ---------- */
+.contact{background:var(--bg-2)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px}
+.c-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.c-item svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:4px}
+.c-item h4{font-size:16px;font-weight:600}
+.map{min-height:420px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
+body.theme-light .map iframe{filter:grayscale(.6)}
+@media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
+footer{background:var(--bg);border-top:1px solid var(--line);font-size:14px;padding:30px 0 100px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--title);text-decoration:none}
+
+/* ---------- WhatsApp ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulse 2.4s ease-out infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+
+/* ---------- Shared demo UI: customizer + demo pill (same as template 01) ---------- */
+.customizer{position:fixed;left:0;top:160px;z-index:150;display:flex;align-items:flex-start;transform:translateX(-260px);transition:transform .45s cubic-bezier(.7,0,.2,1);font-family:'Poppins',sans-serif}
+.customizer.open{transform:none}
+.cz-panel{width:260px;background:#fff;color:#1E1E1E;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.cz-panel h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A8A8A;margin:0 0 10px}
+.cz-panel h4 + *{margin-bottom:20px}
+.cz-toggle{height:50px;padding:0 16px 0 13px;gap:10px;display:flex;align-items:center;border:0;background:var(--red);color:var(--on-accent);cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.2);font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cz-toggle svg{width:24px;height:24px;flex:none;animation:spin 6s linear infinite}
+.cz-toggle .cz-label{max-width:140px;overflow:hidden;transition:max-width .4s ease,opacity .3s ease}
+.customizer.open .cz-toggle .cz-label{max-width:0;opacity:0}
+.customizer.open .cz-toggle{padding:0 13px}
+.customizer.open .cz-toggle svg{animation-play-state:paused}
+.customizer:not(.open) .cz-toggle{animation:nudge 3.2s ease-in-out 2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{0%,80%,100%{transform:translateX(0)}85%{transform:translateX(6px)}90%{transform:translateX(0)}95%{transform:translateX(4px)}}
+.cz-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cz-modes button{font:inherit;font-size:13px;font-weight:600;padding:10px;border:2px solid #e2e2e2;background:#fff;color:#1E1E1E;cursor:pointer}
+.cz-modes button[data-mode="dark"]{background:#1E1E1E;color:#fff;border-color:#1E1E1E}
+.cz-modes button.active{outline:2px solid var(--red);outline-offset:2px}
+.cz-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cz-swatches button{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;transition:transform .2s;position:relative}
+.cz-swatches button:hover{transform:scale(1.1)}
+.cz-swatches button.active::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1E1E1E}
+.cz-hex{display:flex;gap:8px;align-items:center}
+.cz-hex input[type=color]{width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.cz-hex input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:600;text-transform:uppercase;padding:11px 12px;border:2px solid #e2e2e2;outline:none;color:#1E1E1E}
+.cz-hex input[type=text]:focus{border-color:var(--red)}
+.cz-hex input.bad{border-color:#d33}
+.cz-reset{font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;color:#8A8A8A;cursor:pointer;text-decoration:underline;padding:0}
+.demo-pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:16px;background:#213547;padding:8px 10px 8px 8px;box-shadow:0 12px 34px rgba(0,0,0,.3);font-family:'Poppins',sans-serif;white-space:nowrap}
+.demo-pill .badge{background:#2A9D94;color:#fff;font-size:22px;font-weight:800;letter-spacing:.18em;padding:6px 16px 6px 20px}
+.demo-pill a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em;padding-right:6px;display:inline-flex;align-items:center;gap:8px}
+.demo-pill a span{transition:transform .2s ease}
+.demo-pill a:hover span{transform:translateX(-4px)}
+@media (max-width:560px){.customizer{top:auto;bottom:100px}.demo-pill{left:12px;transform:none;bottom:12px}.demo-pill .badge{font-size:17px;padding:5px 12px 5px 14px}.demo-pill a{font-size:13px}}
+
+/* Preview mode (used by the thumbnails on soyangelica.com/demos) */
+html.is-preview .customizer,html.is-preview .demo-pill,html.is-preview .wa,html.is-preview .scroll-progress{display:none!important}
+</style>
+<script>if(new URLSearchParams(location.search).has("preview"))document.documentElement.classList.add("is-preview");</script>
+</head>
+<body>
+<div class="scroll-progress" id="progress"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#" class="logo">Gym<span>Name</span></a>
+    <ul class="menu">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#clases">Clases</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#imc">IMC</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+  </div>
+</header>
+
+<!-- Hero slider -->
+<section class="hero" id="hero" aria-roledescription="carousel">
+  <div class="slide active">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=2000&q=75')"></div>
+    <div class="wrap"><span class="badge">Lorem ipsum</span><h1>Lorem ipsum dolor sit amet consectetur elit</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=75')"></div>
+    <div class="wrap"><span class="badge">Dolor sit</span><h1>Dolor sit amet: lorem ipsum en 4 semanas</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=2000&q=75')"></div>
+    <div class="wrap"><span class="badge">Amet elit</span><h1>Consectetur adipiscing, sed do eiusmod tempor</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></div>
+  </div>
+  <div class="slide-count"><span id="slideNum">01</span>/<small>03</small></div>
+  <div class="slide-nav">
+    <div class="wrap">
+      <button type="button" class="slide-arrow" id="slidePrev" aria-label="Anterior">←</button>
+      <div class="slide-bar"><i id="slideBar"></i></div>
+      <button type="button" class="slide-arrow" id="slideNext" aria-label="Siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Funfacts with line icons that draw themselves -->
+<section class="facts">
+  <div class="wrap facts-grid">
+    <div class="fact" data-anim="up">
+      <svg viewBox="0 0 48 48"><circle class="draw" style="--len:120" cx="24" cy="16" r="8"/><path class="draw late" style="--len:80" d="M8 42c0-9 7-14 16-14s16 5 16 14"/></svg>
+      <b data-count="268">0</b><span>Lorem ipsum</span>
+    </div>
+    <div class="fact" data-anim="up">
+      <svg viewBox="0 0 48 48"><circle class="draw" style="--len:110" cx="24" cy="18" r="12"/><path class="draw late" style="--len:70" d="M17 28l-3 14 10-5 10 5-3-14"/></svg>
+      <b data-count="12">0</b><span>Dolor sit</span>
+    </div>
+    <div class="fact" data-anim="up">
+      <svg viewBox="0 0 48 48"><path class="draw" style="--len:120" d="M24 44s-14-12-14-24a14 14 0 0 1 28 0c0 12-14 24-14 24z"/><circle class="draw late" style="--len:40" cx="24" cy="20" r="5"/></svg>
+      <b data-count="3">0</b><span>Amet elit</span>
+    </div>
+    <div class="fact" data-anim="up">
+      <svg viewBox="0 0 48 48"><path class="draw" style="--len:160" d="M24 5l5.6 11.6 12.4 1.8-9 8.8 2.1 12.4L24 33.8 12.9 39.6 15 27.2 6 18.4l12.4-1.8z"/></svg>
+      <b data-count="18">0</b><span>Consectetur</span>
+    </div>
+  </div>
+</section>
+
+<!-- Learn / about -->
+<section id="nosotros">
+  <div class="wrap learn-grid">
+    <div class="learn-visual" data-anim="left">
+      <span class="dots" data-speed="-0.12"></span>
+      <span class="teal-box"></span>
+      <span class="vert-word">LOREM</span>
+      <img class="learn-photo" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=75" alt="Lorem ipsum" loading="lazy">
+      <span class="ring"></span>
+      <span class="dots-sm" data-speed="0.1"></span>
+    </div>
+    <div>
+      <p class="kicker" data-anim="up">Lorem <em>ipsum</em> dolor</p>
+      <h2 class="h2" data-anim="up">Lorem Ipsum Dolor<br><span class="accent light">Sit Amet Elit</span><br>Consectetur</h2>
+      <ul class="checklist">
+        <li data-anim="up">Lorem ipsum dolor sit amet</li>
+        <li data-anim="up">Consectetur adipiscing elit sed do</li>
+        <li data-anim="up">Eiusmod tempor incididunt ut labore</li>
+        <li data-anim="up">Dolore magna aliqua</li>
+      </ul>
+      <a href="https://wa.me/5215500000000" class="btn" data-anim="up">Lorem ipsum</a>
+    </div>
+  </div>
+</section>
+
+<!-- Classes grid with filter -->
+<section id="clases" class="classes" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="h2 center" data-anim="up">Nuestras <span class="accent light">clases</span></h2>
+    <div class="filters" data-anim="up">
+      <button type="button" class="active" data-f="all">Todas</button>
+      <button type="button" data-f="cardio">Cardio</button>
+      <button type="button" data-f="fuerza">Fuerza</button>
+      <button type="button" data-f="mente">Cuerpo y mente</button>
+    </div>
+    <div class="class-grid" id="classGrid"></div>
+  </div>
+</section>
+
+<!-- App / booking promo -->
+<section class="promo">
+  <div class="wrap promo-grid">
+    <div>
+      <p class="kicker" data-anim="up">Lorem ipsum <em>dolor</em></p>
+      <h2 class="h2" data-anim="up">Lorem Ipsum App<br><span class="accent light">Dolor Sit Amet</span></h2>
+      <p data-anim="up" style="max-width:460px;margin-bottom:30px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a href="https://wa.me/5215500000000" class="link" data-anim="up">Lorem ipsum <span>→</span></a>
+    </div>
+    <div class="phones" data-anim="zoom">
+      <div class="phone p1"><div class="screen scr-dark"><h5>Lorem Ipsum<br>Dolor App</h5><p>Lorem ipsum dolor sit amet consectetur.</p><span class="mini-btn">Lorem ipsum</span><div class="mini-video"><i></i></div><div class="mini-rows"><span></span><span></span><span></span></div></div></div>
+      <div class="phone p2"><div class="screen scr-light"><div class="bar"><span>GymName</span><span>☰</span></div><div class="circle-ph"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy" onerror="this.remove()"></div><h6>Lorem Ipsum<br><em>Dolor Sit</em></h6><p>Lorem ipsum dolor sit amet, consectetur.</p><span class="mini-btn">Lorem ipsum</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="precios">
+  <div class="wrap">
+    <p class="kicker center" data-anim="up">Lorem <em>ipsum</em></p>
+    <h2 class="h2 center" data-anim="up" style="margin-bottom:56px">Dolor sit <span class="accent light">amet</span></h2>
+    <div class="plans">
+      <article class="plan" data-anim="up"><h3>Lorem</h3><div class="amount"><sup>$</sup>000</div><small>/ lorem ipsum</small><ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li></ul><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></article>
+      <article class="plan featured" data-anim="up"><span class="pop">Lorem</span><h3>Ipsum</h3><div class="amount"><sup>$</sup>000</div><small>/ lorem ipsum</small><ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li><li>Sed do eiusmod</li></ul><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></article>
+      <article class="plan" data-anim="up"><h3>Dolor</h3><div class="amount"><sup>$</sup>000</div><small>/ lorem ipsum</small><ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li></ul><a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- BMI -->
+<section id="imc" class="bmi">
+  <div class="wrap bmi-grid">
+    <div>
+      <p class="kicker" data-anim="up">Lorem <em>ipsum</em></p>
+      <h2 class="h2" data-anim="up">Calcula tu<br><span class="accent light">índice de masa corporal</span></h2>
+      <p data-anim="up" style="max-width:440px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      <p class="bmi-note" data-anim="up">El IMC es una referencia general y no sustituye una valoración médica.</p>
+    </div>
+    <form class="bmi-card" id="bmiForm" novalidate data-anim="right">
+      <div class="bmi-fields">
+        <div><label for="weight">Peso (kg)</label><input id="weight" type="number" inputmode="decimal" placeholder="70"></div>
+        <div><label for="height">Estatura (cm)</label><input id="height" type="number" inputmode="numeric" placeholder="165"></div>
+      </div>
+      <button type="submit" class="btn">Calcular</button>
+      <div class="bmi-out" id="bmiOut" aria-live="polite">
+        <div class="val"><b id="bmiVal">—</b><span id="bmiLbl">Tu resultado</span></div>
+        <div class="gauge"><i id="gaugePin"></i></div>
+        <div class="scale-lbl"><span>Bajo</span><span>Saludable</span><span>Sobrepeso</span><span>Obesidad</span></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Call-out -->
+<section class="callout">
+  <span class="blob b1" data-speed="-0.15"></span><span class="blob b2" data-speed="0.12"></span><span class="blob b3" data-speed="-0.25"></span>
+  <div class="wrap">
+    <h2 data-anim="up">Lorem ipsum <b>dolor sit</b><br><mark>&amp; amet consectetur</mark> adipiscing!</h2>
+    <a href="https://wa.me/5215500000000" class="btn" data-anim="up">Lorem ipsum</a>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contacto" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker" data-anim="up">Lorem <em>ipsum</em></p>
+      <h2 class="h2" data-anim="up">Contacto</h2>
+      <div class="c-item" data-anim="up"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><h4>Dirección</h4><p>Lorem ipsum 123, Col. Dolor, CDMX</p></div></div>
+      <div class="c-item" data-anim="up"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h4>Horario</h4><p>Lun – Vie 6:00 – 22:00 · Sáb 8:00 – 15:00</p></div></div>
+      <div class="c-item" data-anim="up"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><h4>WhatsApp</h4><p>55 0000 0000</p></div></div>
+    </div>
+    <div class="map" data-anim="right"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Colonia+Escandon,+CDMX&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Gym Name. Lorem ipsum dolor.</span>
+    <span><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="https://wa.me/5215500000000">WhatsApp</a></span>
+  </div>
+</footer>
+
+<!-- Color customizer (demo only: remove for the client's final site) -->
+<aside class="customizer" id="customizer" aria-label="Personalizar colores">
+  <div class="cz-panel">
+    <h4>Modo</h4>
+    <div class="cz-modes">
+      <button type="button" data-mode="dark">Oscuro</button>
+      <button type="button" data-mode="light">Claro</button>
+    </div>
+    <h4>Color principal</h4>
+    <div class="cz-swatches" id="czSwatches"></div>
+    <h4>Hexadecimal</h4>
+    <div class="cz-hex">
+      <input type="color" id="czPicker" aria-label="Elegir color">
+      <input type="text" id="czHex" maxlength="7" spellcheck="false" aria-label="Código hexadecimal">
+    </div>
+    <button type="button" class="cz-reset" id="czReset">Restablecer</button>
+  </div>
+  <button type="button" class="cz-toggle" id="czToggle" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <span class="cz-label">Personalízame</span>
+  </button>
+</aside>
+
+<!-- Fixed demo pill: shows this template lives on soyangelica.com -->
+<div class="demo-pill">
+  <span class="badge">DEMO</span>
+  <a href="/demos"><span>←</span> Ver más plantillas</a>
+</div>
+
+<a class="wa" href="https://wa.me/5215500000000" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<script>
+// ---------- Scroll reveal ----------
+const animIO = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-anim'));
+    el.style.transitionDelay = `${Math.max(0, sibs.indexOf(el)) * 110}ms`;
+    el.classList.add('is-in');
+    animIO.unobserve(el);
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+const observeAnims = (root = document) => root.querySelectorAll('[data-anim]:not(.is-in)').forEach((el) => animIO.observe(el));
+observeAnims();
+
+// ---------- Count-up ----------
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 1800);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('es-MX');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    countIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
+
+// ---------- Scroll: progress, header, parallax ----------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progress = document.getElementById('progress');
+const header = document.getElementById('header');
+const movers = [...document.querySelectorAll('[data-speed]')];
+let ticking = false;
+function onScroll() {
+  const y = scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  header.classList.toggle('solid', y > 80);
+  if (!reduce) movers.forEach((el) => {
+    const r = el.parentElement.getBoundingClientRect();
+    el.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * +el.dataset.speed}px`;
+  });
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+// ---------- Hero slider ----------
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const num = document.getElementById('slideNum');
+  const bar = document.getElementById('slideBar');
+  let i = 0, timer;
+  function show(n) {
+    slides[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    num.textContent = String(i + 1).padStart(2, '0');
+    bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+    clearTimeout(timer); timer = setTimeout(() => show(i + 1), 6000);
+  }
+  document.getElementById('slidePrev').addEventListener('click', () => show(i - 1));
+  document.getElementById('slideNext').addEventListener('click', () => show(i + 1));
+  show(0);
+})();
+
+// ---------- Classes grid + filter ----------
+(() => {
+  const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=75`;
+  const classes = [
+    { n: 'Yoga', cat: 'mente', img: 'photo-1544367567-0f2fcb009e0b', p: '000', s: 12, a: 24 },
+    { n: 'Box', cat: 'cardio', img: 'photo-1549719386-74dfcbf7dbed', p: '000', s: 16, a: 31 },
+    { n: 'Spinning', cat: 'cardio', img: 'photo-1534787238916-9ba6764efd4f', p: '000', s: 20, a: 42 },
+    { n: 'Fuerza', cat: 'fuerza', img: 'photo-1534438327276-14e5300c3a48', p: '000', s: 18, a: 27 },
+    { n: 'HIIT', cat: 'cardio', img: 'photo-1517963879433-6ad2b056d712', p: '000', s: 14, a: 36 },
+    { n: 'Pilates', cat: 'mente', img: 'photo-1518611012118-696072aa579a', p: '000', s: 10, a: 19 },
+  ];
+  const grid = document.getElementById('classGrid');
+  grid.innerHTML = classes.map((c) => `
+    <article class="card" data-cat="${c.cat}" data-anim="up">
+      <div class="card-ph"><img src="${U(c.img)}" alt="${c.n}" loading="lazy" onerror="this.remove()"><span class="price-tag">$${c.p}<small>.00</small></span></div>
+      <div class="card-body">
+        <div class="coach-line"><i></i>Coach Name</div>
+        <h3>${c.n}: lorem ipsum dolor sit amet</h3>
+        <div class="card-meta">
+          <span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>${c.s} sesiones</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>${c.a} alumnos</span>
+        </div>
+      </div>
+    </article>`).join('');
+  observeAnims(grid);
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach((o) => o.classList.toggle('active', o === b));
+    grid.querySelectorAll('.card').forEach((card) => {
+      const show = b.dataset.f === 'all' || card.dataset.cat === b.dataset.f;
+      card.classList.toggle('hide', !show);
+      if (show) { card.classList.remove('is-in'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
+    });
+  }));
+})();
+
+// ---------- BMI ----------
+const ranges = [{ max: 18.5, label: 'Bajo peso' }, { max: 25, label: 'Saludable' }, { max: 30, label: 'Sobrepeso' }, { max: Infinity, label: 'Obesidad' }];
+document.getElementById('bmiForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const w = parseFloat(document.getElementById('weight').value);
+  const h = parseFloat(document.getElementById('height').value) / 100;
+  if (!w || !h || w < 25 || h < 1) return;
+  const bmi = w / (h * h);
+  document.getElementById('bmiVal').textContent = bmi.toFixed(1);
+  document.getElementById('bmiLbl').textContent = ranges.find((r) => bmi < r.max).label;
+  document.getElementById('bmiOut').classList.add('on');
+  const pct = Math.min(100, Math.max(0, ((bmi - 15) / 25) * 100)); // BMI 15–40 mapped to the gauge
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById('gaugePin').style.left = `calc(${pct}% - 2px)`; }));
+});
+
+// ---------- Color customizer (demo only, shared with templates 01/02) ----------
+(() => {
+  const DEFAULT = { mode: 'dark', accent: '#20AD96' };
+  const PRESETS = ['#20AD96', '#FF8139', '#EE3224', '#F5B700', '#2DBE60', '#00A8E8', '#3D5AFE', '#8E44EC'];
+  const KEY = 'gymTheme03';
+  const root = document.documentElement;
+  const box = document.getElementById('customizer');
+  const toggle = document.getElementById('czToggle');
+  const swatches = document.getElementById('czSwatches');
+  const picker = document.getElementById('czPicker');
+  const hexInput = document.getElementById('czHex');
+  const modeBtns = box.querySelectorAll('.cz-modes button');
+  let state = { ...DEFAULT };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+  const isHex = (v) => /^#([0-9a-f]{6})$/i.test(v);
+  function onColor(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#1E1E1E' : '#FFFFFF';
+  }
+  function darken(hex, amt = 0.18) {
+    return '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - amt)).toString(16).padStart(2, '0')).join('');
+  }
+  function apply() {
+    root.style.setProperty('--red', state.accent);
+    root.style.setProperty('--red-dark', darken(state.accent));
+    root.style.setProperty('--on-accent', onColor(state.accent));
+    document.body.classList.toggle('theme-light', state.mode === 'light');
+    modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === state.mode));
+    swatches.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.hex.toLowerCase() === state.accent.toLowerCase()));
+    picker.value = state.accent;
+    if (document.activeElement !== hexInput) hexInput.value = state.accent.toUpperCase();
+    hexInput.classList.remove('bad');
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  PRESETS.forEach((hex) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.hex = hex; b.style.background = hex; b.setAttribute('aria-label', hex);
+    b.addEventListener('click', () => { state.accent = hex; apply(); });
+    swatches.appendChild(b);
+  });
+  modeBtns.forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; apply(); }));
+  picker.addEventListener('input', () => { state.accent = picker.value; apply(); });
+  hexInput.addEventListener('input', () => {
+    let v = hexInput.value.trim();
+    if (v && v[0] !== '#') v = '#' + v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((c) => c + c).join('');
+    if (isHex(v)) { state.accent = v; apply(); } else { hexInput.classList.add('bad'); }
+  });
+  hexInput.addEventListener('blur', apply);
+  document.getElementById('czReset').addEventListener('click', () => { state = { ...DEFAULT }; apply(); });
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', box.classList.toggle('open')));
+  apply();
+})();
+</script>
+</body>
+</html>

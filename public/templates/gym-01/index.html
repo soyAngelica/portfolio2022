@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Name · Fitness Club</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --dark:#1E1E1E;
+  --dark-2:#2A2A2A;
+  --light:#F0F0F0;
+  --white:#FFFFFF;
+  --red:#EE3224;
+  --red-dark:#C9261A;
+  --on-accent:#FFFFFF;
+  --text:#555555;
+  --muted:#8A8A8A;
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto',system-ui,sans-serif;font-weight:400;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3,h4,.mont{font-family:'Montserrat',sans-serif;color:var(--dark);line-height:1.15}
+.sec-title{text-align:center;margin-bottom:64px}
+.sec-title .sub{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:var(--red);position:relative;padding:0 46px}
+.sec-title .sub::before,.sec-title .sub::after{content:"";position:absolute;top:50%;width:32px;height:2px;background:var(--red)}
+.sec-title .sub::before{left:0}.sec-title .sub::after{right:0}
+.sec-title h2{font-size:clamp(32px,4.4vw,48px);font-weight:900;text-transform:uppercase;margin-top:12px}
+.on-dark .sec-title h2{color:var(--white)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:16px 34px;border:2px solid var(--red);background:var(--red);color:var(--on-accent);position:relative;overflow:hidden;isolation:isolate;transition:color .3s ease,border-color .3s ease;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0;background:var(--dark);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{border-color:var(--dark);color:#fff}
+.btn-outline{background:transparent;border-color:#fff;color:#fff}
+.btn-outline::before{background:var(--red)}
+.btn-outline:hover{border-color:var(--red)}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.left{transform:translateX(-50px)}
+.reveal.right{transform:translateX(50px)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- Top bar + nav ---------- */
+.topbar{background:var(--dark);color:#bdbdbd;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:500}
+.nav{position:sticky;top:0;z-index:50;background:var(--dark-2);border-bottom:3px solid var(--red)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:26px;letter-spacing:.04em;color:#fff;text-decoration:none;text-transform:uppercase}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.nav-links{display:flex;gap:34px;list-style:none;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.nav-links a{color:#fff;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--red)}
+.nav .btn{padding:12px 22px;font-size:13px}
+@media (max-width:900px){.nav-links{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:#111}
+.hero-bg{position:absolute;inset:-60px 0 0;background:url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=75") center/cover no-repeat;will-change:transform;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.88) 0%,rgba(17,17,17,.55) 55%,rgba(17,17,17,.2) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .kicker{font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(18px,2vw,24px);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.hero h1{font-size:clamp(52px,8vw,110px);font-weight:900;color:#fff;text-transform:uppercase;margin:10px 0 14px;letter-spacing:-.01em}
+.hero h1 span{color:var(--red)}
+.hero p{color:#e2e2e2;font-size:20px;max-width:560px;margin-bottom:38px;font-weight:300}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero .line-in{opacity:0;transform:translateY(40px);animation:lineIn 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .d1{animation-delay:.15s}.hero .d2{animation-delay:.35s}.hero .d3{animation-delay:.55s}.hero .d4{animation-delay:.75s}
+@keyframes lineIn{to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;left:50%;bottom:28px;z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px;transform:translateX(-50%)}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:scrollDot 1.8s ease-in-out infinite}
+@keyframes scrollDot{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* ---------- Feature panels with animated icons ---------- */
+.features{display:grid;grid-template-columns:repeat(3,1fr)}
+.feature{position:relative;overflow:hidden;text-align:center;padding:90px 48px 100px}
+.feature:nth-child(1){background:var(--dark);color:#d5d5d5}
+.feature:nth-child(2){background:var(--light)}
+.feature:nth-child(3){background:var(--red);color:var(--on-accent)}
+.feature h3{font-size:30px;font-weight:800;text-transform:uppercase;margin:28px 0 14px;letter-spacing:.02em}
+.feature:nth-child(1) h3{color:#fff}
+.feature:nth-child(2) h3{color:var(--red)}
+.feature:nth-child(3) h3{color:var(--on-accent)}
+.feature p{max-width:340px;margin:0 auto;position:relative;z-index:1}
+.feature .icon{width:110px;height:110px;margin:0 auto;position:relative;z-index:1}
+.feature .ghost{position:absolute;right:-30px;bottom:-40px;width:260px;height:260px;opacity:.08;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.feature:hover .ghost{transform:translate(-14px,-14px) rotate(-6deg)}
+.feature svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.feature:nth-child(1) .icon{color:#fff}.feature:nth-child(2) .icon{color:var(--dark)}.feature:nth-child(3) .icon{color:var(--on-accent)}
+.feature:nth-child(1) .ghost{color:#fff}.feature:nth-child(2) .ghost{color:var(--dark)}.feature:nth-child(3) .ghost{color:var(--on-accent)}
+/* stroke "draw" animation, triggered when the panel enters the viewport */
+.draw{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.is-in .draw{stroke-dashoffset:0}
+.is-in .draw.late{transition-delay:.5s}
+.is-in .draw.later{transition-delay:.8s}
+.is-in .draw.latest{transition-delay:1.1s}
+/* per-icon idle motion */
+.is-in .hand{transform-origin:60px 66px;animation:tick 4s steps(12) 1.6s infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+.is-in .speed{animation:speed 1.4s ease-in-out 1.6s infinite}
+@keyframes speed{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(-6px);opacity:.5}}
+.is-in .bell{transform-origin:60px 22px;animation:swing 2.6s ease-in-out 1.6s infinite}
+@keyframes swing{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+.is-in .apple{transform-origin:86px 92px;animation:pop 2.4s ease-in-out 1.8s infinite}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (max-width:900px){.features{grid-template-columns:1fr}}
+
+/* ---------- About ---------- */
+section{padding:120px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;height:520px;object-fit:cover}
+.about-img::before{content:"";position:absolute;left:-22px;top:-22px;width:60%;height:60%;border:8px solid var(--red);z-index:-1}
+.exp-badge{position:absolute;right:-24px;bottom:40px;background:var(--dark);color:#fff;padding:26px 30px;text-align:center}
+.exp-badge b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:54px;line-height:1;color:var(--red)}
+.exp-badge span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.about-text .sec-title{text-align:left;margin-bottom:26px}
+.about-text .sec-title .sub{padding-left:0}
+.about-text .sec-title .sub::before{display:none}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:30px 0 38px}
+.checks li{display:flex;gap:10px;align-items:center;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:var(--dark)}
+.checks li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.exp-badge{right:12px}.about-img::before{left:-10px;top:-10px}}
+
+/* ---------- Counters strip ---------- */
+.counters{background:var(--red);padding:70px 0}
+.counters .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;color:var(--on-accent)}
+.counters b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-height:1}
+.counters span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+@media (max-width:700px){.counters .wrap{grid-template-columns:1fr 1fr;row-gap:40px}}
+
+/* ---------- Pricing ---------- */
+.pricing{background:var(--light)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:stretch}
+.plan{background:#fff;text-align:center;padding:50px 38px;position:relative;transition:transform .35s ease,box-shadow .35s ease;border-bottom:4px solid transparent}
+.plan:hover{transform:translateY(-10px);box-shadow:0 26px 50px rgba(0,0,0,.08);border-bottom-color:var(--red)}
+.plan h3{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.plan .amount{font-family:'Montserrat',sans-serif;font-weight:900;font-size:64px;color:var(--dark);line-height:1;margin:26px 0 6px}
+.plan .amount sup{font-size:24px;vertical-align:top;position:relative;top:10px;margin-right:4px}
+.plan .period{color:var(--muted);font-size:15px}
+.plan ul{list-style:none;margin:30px 0 36px;border-top:1px solid #e6e6e6}
+.plan li{padding:13px 0;border-bottom:1px solid #e6e6e6}
+.plan.featured{background:var(--dark);color:#cfcfcf}
+.plan.featured h3,.plan.featured .amount{color:#fff}
+.plan.featured li{border-color:#3a3a3a}
+.plan.featured ul{border-color:#3a3a3a}
+.ribbon{position:absolute;top:22px;right:-8px;background:var(--red);color:var(--on-accent);font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px}
+@media (max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+
+/* ---------- Schedule ---------- */
+.schedule{background:var(--dark-2);position:relative}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:40px}
+.tab{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid #444;padding:12px 24px;cursor:pointer;transition:background .25s,border-color .25s}
+.tab:hover{border-color:var(--red)}
+.tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.timetable{max-width:960px;margin:0 auto;background:var(--dark)}
+.trow{display:grid;grid-template-columns:150px 1fr 1fr 140px;align-items:center;padding:20px 30px;border-bottom:1px solid #333;color:#bdbdbd;animation:trowIn .5s ease both}
+.trow:nth-child(2){animation-delay:.06s}.trow:nth-child(3){animation-delay:.12s}.trow:nth-child(4){animation-delay:.18s}.trow:nth-child(5){animation-delay:.24s}
+@keyframes trowIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.trow:hover{background:#252525}
+.trow .t{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;color:var(--red)}
+.trow .c{font-family:'Montserrat',sans-serif;font-weight:700;font-size:17px;color:#fff;text-transform:uppercase}
+.trow .lvl{justify-self:end;font-size:13px;border:1px solid #555;padding:4px 12px}
+.hours-note{text-align:center;color:#9a9a9a;margin-top:30px;font-size:15px}
+@media (max-width:760px){.trow{grid-template-columns:90px 1fr;row-gap:2px}.trow .coach,.trow .lvl{grid-column:2;justify-self:start}}
+
+/* ---------- BMI ---------- */
+.bmi{position:relative;background:#111;overflow:hidden}
+.bmi::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=70") center/cover fixed;opacity:.22}
+.bmi .wrap{position:relative}
+.bmi-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.bmi-form{background:rgba(30,30,30,.92);padding:44px;border-top:4px solid var(--red)}
+.bmi-form .sec-title{text-align:left;margin-bottom:30px}
+.bmi-form .sec-title .sub{padding-left:0}.bmi-form .sec-title .sub::before{display:none}
+.bmi-form .sec-title h2{color:#fff}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.fields input,.fields select{width:100%;background:#2b2b2b;border:1px solid #3c3c3c;color:#fff;font:inherit;font-size:16px;padding:15px 16px;outline:none;transition:border-color .2s;-moz-appearance:textfield;appearance:none}
+.fields input::-webkit-outer-spin-button,.fields input::-webkit-inner-spin-button{-webkit-appearance:none}
+.fields input:focus,.fields select:focus{border-color:var(--red)}
+.fields input::placeholder{color:#888}
+.bmi-result{margin-top:30px;display:none}
+.bmi-result.on{display:block;animation:lineIn .6s ease both}
+.bmi-result .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:60px;color:#fff;line-height:1}
+.bmi-result .num small{font-size:18px;color:var(--red);margin-left:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bar{position:relative;height:10px;margin-top:22px;background:linear-gradient(90deg,#4FA3D1 0 14%,#4CAF50 14% 40%,#F2A93B 40% 60%,var(--red) 60% 100%)}
+.pin{position:absolute;top:-8px;left:0;width:4px;height:26px;background:#fff;transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.bmi-table{background:#fff}
+.bmi-table h3{background:var(--red);color:var(--on-accent);font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:18px 26px;display:grid;grid-template-columns:1fr 1fr}
+.bmi-table .row{display:grid;grid-template-columns:1fr 1fr;padding:17px 26px;border-bottom:1px solid #e9e9e9;transition:background .3s,color .3s}
+.bmi-table .row.active{background:var(--dark);color:#fff}
+.bmi-table .row b{font-family:'Montserrat',sans-serif;font-weight:700}
+.bmi-note{color:#8a8a8a;font-size:13px;margin-top:16px}
+@media (max-width:900px){.bmi-grid{grid-template-columns:1fr}.bmi::before{background-attachment:scroll}}
+
+/* ---------- Coaches ---------- */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.member{position:relative;overflow:hidden;background:var(--dark)}
+.member img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.member:hover img{transform:scale(1.07);opacity:.55}
+.member .info{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);transition:padding .4s}
+.member h3{color:#fff;font-size:22px;font-weight:800;text-transform:uppercase}
+.member p{color:var(--red);font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.member .social{display:flex;gap:10px;margin-top:0;max-height:0;opacity:0;transition:max-height .4s,opacity .4s,margin .4s}
+.member:hover .social{max-height:40px;opacity:1;margin-top:14px}
+.member .social a{width:34px;height:34px;display:grid;place-items:center;background:var(--red);color:var(--on-accent);font-size:13px;font-weight:700;text-decoration:none;font-family:'Montserrat',sans-serif}
+@media (max-width:900px){.team-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.team-grid{grid-template-columns:1fr}}
+
+/* ---------- Contact / map ---------- */
+.contact{padding:0;display:grid;grid-template-columns:1fr 1fr;background:var(--dark)}
+.contact-info{padding:100px 8%;color:#bdbdbd}
+.contact-info .sec-title{text-align:left;margin-bottom:34px}
+.contact-info .sec-title .sub{padding-left:0}.contact-info .sec-title .sub::before{display:none}
+.contact-info .sec-title h2{color:#fff}
+.info-item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #333}
+.info-item .ic{width:48px;height:48px;flex:none;background:var(--red);display:grid;place-items:center}
+.info-item .ic svg{width:22px;height:22px;stroke:var(--on-accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info-item h4{color:#fff;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.map{min-height:520px;background:#333}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.1)}
+@media (max-width:900px){.contact{grid-template-columns:1fr}.map{min-height:380px}}
+
+/* ---------- CTA + footer ---------- */
+.cta{background:var(--red);padding:70px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{color:var(--on-accent);font-size:clamp(28px,3.6vw,42px);font-weight:900;text-transform:uppercase}
+.cta .btn{background:var(--dark);border-color:var(--dark);color:#fff}
+.cta .btn::before{background:#fff}
+.cta .btn:hover{color:var(--dark);border-color:#fff}
+footer{background:#151515;color:#8a8a8a;font-size:14px;padding:30px 0 100px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none}
+
+/* ---------- Floating WhatsApp + back to top ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulse 2.4s ease-out infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+
+/* ---------- Light theme overrides (black sections become white) ---------- */
+body.theme-light .topbar{background:#fff;color:var(--muted);border-bottom:1px solid #e6e6e6}
+body.theme-light .topbar b{color:var(--dark)}
+body.theme-light .nav{background:#fff}
+body.theme-light .logo,body.theme-light .nav-links a{color:var(--dark)}
+body.theme-light .nav-links a:hover{color:var(--red)}
+body.theme-light .feature:nth-child(1){background:#fff;color:var(--text)}
+body.theme-light .feature:nth-child(1) h3,body.theme-light .feature:nth-child(1) .icon,body.theme-light .feature:nth-child(1) .ghost{color:var(--dark)}
+body.theme-light .feature:nth-child(2){background:var(--light)}
+body.theme-light .plan.featured{background:#fff;color:var(--text);box-shadow:0 0 0 2px var(--red)}
+body.theme-light .plan.featured h3,body.theme-light .plan.featured .amount{color:var(--dark)}
+body.theme-light .plan.featured li,body.theme-light .plan.featured ul{border-color:#e6e6e6}
+body.theme-light .schedule{background:#fff}
+body.theme-light .on-dark .sec-title h2{color:var(--dark)}
+body.theme-light .tab{color:var(--dark);border-color:#ddd}
+body.theme-light .tab[aria-selected="true"]{color:var(--on-accent)}
+body.theme-light .timetable{background:var(--light)}
+body.theme-light .trow{color:var(--text);border-color:#e0e0e0}
+body.theme-light .trow:hover{background:#e8e8e8}
+body.theme-light .trow .c{color:var(--dark)}
+body.theme-light .trow .lvl{border-color:#ccc}
+body.theme-light .bmi{background:#f4f4f4}
+body.theme-light .bmi::before{opacity:.08}
+body.theme-light .bmi-form{background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(0,0,0,.06)}
+body.theme-light .bmi-form .sec-title h2,body.theme-light .bmi-result .num{color:var(--dark)}
+body.theme-light .fields input,body.theme-light .fields select{background:#fff;border-color:#ddd;color:var(--dark)}
+body.theme-light .bmi-form .btn-outline{color:var(--dark);border-color:var(--dark)}
+body.theme-light .pin{background:var(--dark)}
+body.theme-light .contact{background:var(--light)}
+body.theme-light .contact-info{color:var(--text)}
+body.theme-light .contact-info .sec-title h2,body.theme-light .info-item h4{color:var(--dark)}
+body.theme-light .info-item{border-color:#ddd}
+body.theme-light footer{background:#fff;border-top:1px solid #e6e6e6}
+body.theme-light footer a{color:var(--dark)}
+
+/* ---------- Color customizer (demo only) ---------- */
+.customizer{position:fixed;left:0;top:160px;z-index:80;display:flex;align-items:flex-start;transform:translateX(-260px);transition:transform .45s cubic-bezier(.7,0,.2,1);font-family:'Montserrat',sans-serif}
+.customizer.open{transform:none}
+.cz-panel{width:260px;background:#fff;color:var(--dark);padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.cz-panel h4{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.cz-panel h4 + *{margin-bottom:20px}
+.cz-toggle{width:50px;height:50px;border:0;background:var(--red);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cz-toggle svg{width:24px;height:24px;animation:spin 6s linear infinite}
+.customizer.open .cz-toggle svg{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cz-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cz-modes button{font:inherit;font-size:13px;font-weight:700;padding:10px;border:2px solid #e2e2e2;background:#fff;color:var(--dark);cursor:pointer}
+.cz-modes button[data-mode="dark"]{background:#1E1E1E;color:#fff;border-color:#1E1E1E}
+.cz-modes button.active{outline:2px solid var(--red);outline-offset:2px}
+.cz-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cz-swatches button{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;transition:transform .2s;position:relative}
+.cz-swatches button:hover{transform:scale(1.1)}
+.cz-swatches button.active::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--dark)}
+.cz-hex{display:flex;gap:8px;align-items:center}
+.cz-hex input[type=color]{width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.cz-hex input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:700;text-transform:uppercase;padding:11px 12px;border:2px solid #e2e2e2;outline:none}
+.cz-hex input[type=text]:focus{border-color:var(--red)}
+.cz-hex input.bad{border-color:#d33}
+.cz-reset{font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+@media (max-width:560px){.customizer{top:auto;bottom:100px}}
+
+/* ---------- Fixed demo pill (portfolio context) ---------- */
+.demo-pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:16px;background:#213547;padding:8px 10px 8px 8px;box-shadow:0 12px 34px rgba(0,0,0,.3);font-family:'Montserrat',sans-serif;white-space:nowrap}
+.demo-pill .badge{background:#2A9D94;color:#fff;font-size:22px;font-weight:900;letter-spacing:.18em;padding:6px 16px 6px 20px}
+.demo-pill a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.04em;padding-right:6px;display:inline-flex;align-items:center;gap:8px}
+.demo-pill a span{transition:transform .2s ease}
+.demo-pill a:hover span{transform:translateX(-4px)}
+@media (max-width:560px){.demo-pill{left:12px;transform:none;bottom:12px}.demo-pill .badge{font-size:17px;padding:5px 12px 5px 14px}.demo-pill a{font-size:13px}}
+/* "Personalízame" label on the gear */
+.cz-toggle{width:auto;height:50px;padding:0 16px 0 13px;gap:10px;display:flex;align-items:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cz-toggle .cz-label{max-width:140px;overflow:hidden;transition:max-width .4s ease,opacity .3s ease}
+.customizer.open .cz-toggle .cz-label{max-width:0;opacity:0}
+.customizer.open .cz-toggle{padding:0 13px}
+.customizer:not(.open) .cz-toggle{animation:nudge 3.2s ease-in-out 2s infinite}
+@keyframes nudge{0%,80%,100%{transform:translateX(0)}85%{transform:translateX(6px)}90%{transform:translateX(0)}95%{transform:translateX(4px)}}
+@media (max-width:560px){.topbar .wrap>span:first-child{display:none}.logo{font-size:19px;white-space:nowrap}.logo-mark{width:32px;height:32px}.nav .btn{padding:10px 14px;font-size:12px;white-space:nowrap}}
+
+/* Preview mode (used by the thumbnails on soyangelica.com/demos) */
+html.is-preview .customizer,html.is-preview .demo-pill,html.is-preview .wa,html.is-preview .scroll-progress{display:none!important}
+</style>
+<script>if(new URLSearchParams(location.search).has("preview"))document.documentElement.classList.add("is-preview");</script>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <span><b>Lorem ipsum:</b> dolor sit amet consectetur adipiscing</span>
+    <span>Lun – Vie 6:00 – 22:00 · <b>55 0000 0000</b></span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--on-accent)" stroke-width="2.4" stroke-linecap="round"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg></span>
+      Gym Name
+    </a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#imc">IMC</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-bg" data-parallax></div>
+  <div class="wrap">
+    <p class="kicker line-in d1">Lorem ipsum dolor</p>
+    <h1 class="line-in d2">Fitness <span>Club</span></h1>
+    <p class="line-in d3">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+    <div class="hero-ctas line-in d4">
+      <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+      <a href="#precios" class="btn btn-outline">Dolor sit</a>
+    </div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true"></span>
+</header>
+
+<!-- Feature panels with animated icons (original line icons) -->
+<div class="features">
+  <article class="feature js-observe">
+    <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="draw" style="--len:290" cx="60" cy="66" r="40"/>
+      <path class="draw late" style="--len:60" d="M52 16h16M60 16v10M88 34l6-6"/>
+      <g class="speed"><path class="draw later" style="--len:80" d="M6 58h12M2 70h14M8 82h10"/></g>
+      <path class="hand draw later" style="--len:60" d="M60 66V44M60 66l14 10"/>
+      <circle cx="60" cy="66" r="3" fill="currentColor"/>
+    </svg>
+    <h3>Lorem ipsum</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+    <svg class="ghost" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="40"/><path d="M52 16h16M60 16v10M60 66V44M60 66l14 10M6 58h12M2 70h14"/></svg>
+  </article>
+  <article class="feature js-observe">
+    <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+      <g class="bell">
+        <path class="draw" style="--len:120" d="M42 46c-4-22 40-22 36 0"/>
+        <circle class="draw" style="--len:200" cx="60" cy="62" r="24"/>
+        <path class="draw latest" style="--len:40" d="M50 62h20"/>
+      </g>
+      <path class="draw late" style="--len:260" d="M14 100h92M22 88v24M30 84v32M90 84v32M98 88v24"/>
+    </svg>
+    <h3>Dolor sit</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+    <svg class="ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M42 46c-4-22 40-22 36 0"/><circle cx="60" cy="62" r="24"/><path d="M14 100h92M22 88v24M30 84v32M90 84v32M98 88v24"/></svg>
+  </article>
+  <article class="feature js-observe">
+    <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+      <path class="draw" style="--len:330" d="M30 20h-8v88h52M82 60V20h-8"/>
+      <rect class="draw late" style="--len:70" x="44" y="12" width="24" height="14" rx="3"/>
+      <path class="draw later" style="--len:40" d="M32 44l5 5 9-9M54 45h18"/>
+      <path class="draw latest" style="--len:40" d="M32 66l5 5 9-9M54 67h12"/>
+      <g class="apple">
+        <path class="draw latest" style="--len:130" d="M86 76c-6-6-18-2-18 12 0 12 10 22 18 18 8 4 18-6 18-18 0-14-12-18-18-12z"/>
+        <path class="draw latest" style="--len:30" d="M86 76c0-6 4-10 8-10"/>
+      </g>
+    </svg>
+    <h3>Amet elit</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+    <svg class="ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 20h-8v88h52M82 60V20h-8M32 44l5 5 9-9M54 45h18M32 66l5 5 9-9"/><rect x="44" y="12" width="24" height="14" rx="3"/><path d="M86 76c-6-6-18-2-18 12 0 12 10 22 18 18 8 4 18-6 18-18 0-14-12-18-18-12z"/></svg>
+  </article>
+</div>
+
+<!-- About -->
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-img reveal left">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1100&q=75" alt="Lorem ipsum" loading="lazy">
+      <div class="exp-badge"><b data-count="10">0</b><span>Años lorem</span></div>
+    </div>
+    <div class="about-text">
+      <div class="sec-title"><span class="sub reveal">Lorem ipsum</span><h2 class="reveal">Dolor sit amet consectetur</h2></div>
+      <p class="reveal">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <ul class="checks reveal">
+        <li>Lorem ipsum</li><li>Dolor sit amet</li><li>Consectetur</li><li>Adipiscing elit</li>
+      </ul>
+      <a href="#precios" class="btn reveal">Lorem ipsum</a>
+    </div>
+  </div>
+</section>
+
+<!-- Counters -->
+<div class="counters">
+  <div class="wrap">
+    <div class="reveal"><b data-count="450" data-suffix="+">0</b><span>Lorem ipsum</span></div>
+    <div class="reveal"><b data-count="18">0</b><span>Dolor sit</span></div>
+    <div class="reveal"><b data-count="6">0</b><span>Amet elit</span></div>
+    <div class="reveal"><b data-count="1200" data-suffix="m²">0</b><span>Consectetur</span></div>
+  </div>
+</div>
+
+<!-- Pricing -->
+<section id="precios" class="pricing">
+  <div class="wrap">
+    <div class="sec-title"><span class="sub reveal">Lorem ipsum</span><h2 class="reveal">Dolor sit amet</h2></div>
+    <div class="pricing-grid">
+      <article class="plan reveal">
+        <h3>Lorem</h3>
+        <div class="amount"><sup>$</sup>000</div><div class="period">/ lorem ipsum</div>
+        <ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li></ul>
+        <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+      </article>
+      <article class="plan featured reveal">
+        <span class="ribbon">Lorem</span>
+        <h3>Ipsum</h3>
+        <div class="amount"><sup>$</sup>000</div><div class="period">/ lorem ipsum</div>
+        <ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li><li>Sed do eiusmod</li></ul>
+        <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+      </article>
+      <article class="plan reveal">
+        <h3>Dolor</h3>
+        <div class="amount"><sup>$</sup>000</div><div class="period">/ lorem ipsum</div>
+        <ul><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li></ul>
+        <a href="https://wa.me/5215500000000" class="btn">Lorem ipsum</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section id="horarios" class="schedule on-dark">
+  <div class="wrap">
+    <div class="sec-title"><span class="sub reveal">Lorem ipsum</span><h2 class="reveal">Horarios y clases</h2></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-day="0">Lun</button>
+      <button class="tab" role="tab" data-day="1">Mar</button>
+      <button class="tab" role="tab" data-day="2">Mié</button>
+      <button class="tab" role="tab" data-day="3">Jue</button>
+      <button class="tab" role="tab" data-day="4">Vie</button>
+      <button class="tab" role="tab" data-day="5">Sáb</button>
+    </div>
+    <div class="timetable" id="timetable" role="tabpanel"></div>
+    <p class="hours-note">Lorem ipsum dolor sit amet · consectetur adipiscing elit</p>
+  </div>
+</section>
+
+<!-- BMI -->
+<section id="imc" class="bmi">
+  <div class="wrap bmi-grid">
+    <form class="bmi-form reveal left" id="bmiForm" novalidate>
+      <div class="sec-title"><span class="sub">Lorem ipsum</span><h2>Calcula tu IMC</h2></div>
+      <p style="color:#a5a5a5;margin-bottom:26px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+      <div class="fields">
+        <input id="weight" type="number" inputmode="decimal" placeholder="Peso / kg">
+        <input id="height" type="number" inputmode="numeric" placeholder="Estatura / cm">
+        <input id="age" type="number" inputmode="numeric" placeholder="Edad">
+        <select id="sex" aria-label="Sexo"><option value="">Sexo</option><option>Mujer</option><option>Hombre</option></select>
+      </div>
+      <button type="submit" class="btn">Calcular</button>
+      <div class="bmi-result" id="bmiResult" aria-live="polite">
+        <div class="num"><span id="bmiNum">0</span><small id="bmiLabel"></small></div>
+        <div class="bar"><span class="pin" id="pin"></span></div>
+        <a href="https://wa.me/5215500000000" class="btn btn-outline" style="margin-top:30px">Lorem ipsum dolor</a>
+      </div>
+    </form>
+    <div class="reveal right">
+      <div class="bmi-table" id="bmiTable">
+        <h3><span>IMC</span><span>Estado</span></h3>
+        <div class="row" data-i="0"><b>Menos de 18.5</b><span>Bajo peso</span></div>
+        <div class="row" data-i="1"><b>18.5 – 24.9</b><span>Saludable</span></div>
+        <div class="row" data-i="2"><b>25.0 – 29.9</b><span>Sobrepeso</span></div>
+        <div class="row" data-i="3"><b>30.0 o más</b><span>Obesidad</span></div>
+      </div>
+      <p class="bmi-note">El IMC es una referencia general y no sustituye una valoración médica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Coaches -->
+<section id="coaches">
+  <div class="wrap">
+    <div class="sec-title"><span class="sub reveal">Lorem ipsum</span><h2 class="reveal">Nuestros coaches</h2></div>
+    <div class="team-grid">
+      <article class="member reveal"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=75" alt="Coach Name" loading="lazy"><div class="info"><h3>Coach Name</h3><p>Lorem ipsum</p><div class="social"><a href="#">IG</a><a href="#">FB</a></div></div></article>
+      <article class="member reveal"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=75" alt="Coach Name" loading="lazy"><div class="info"><h3>Coach Name</h3><p>Dolor sit</p><div class="social"><a href="#">IG</a><a href="#">FB</a></div></div></article>
+      <article class="member reveal"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=75" alt="Coach Name" loading="lazy"><div class="info"><h3>Coach Name</h3><p>Amet elit</p><div class="social"><a href="#">IG</a><a href="#">FB</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- Contact + map -->
+<section id="contacto" class="contact">
+  <div class="contact-info">
+    <div class="sec-title"><span class="sub reveal">Lorem ipsum</span><h2 class="reveal">Contacto</h2></div>
+    <div class="info-item reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><h4>Dirección</h4><p>Lorem ipsum 123, Col. Dolor, CDMX</p></div></div>
+    <div class="info-item reveal"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h4>Horario</h4><p>Lun – Vie 6:00 – 22:00 · Sáb 8:00 – 15:00</p></div></div>
+    <div class="info-item reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><h4>WhatsApp</h4><p>55 0000 0000</p></div></div>
+  </div>
+  <div class="map">
+    <iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Colonia+Del+Valle,+CDMX&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="wrap">
+    <h2 class="reveal">Lorem ipsum dolor sit amet</h2>
+    <a href="https://wa.me/5215500000000" class="btn reveal">Lorem ipsum</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Gym Name. Lorem ipsum dolor.</span>
+    <span><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="https://wa.me/5215500000000">WhatsApp</a></span>
+  </div>
+</footer>
+
+
+<!-- Color customizer (demo only: remove for the client's final site) -->
+<aside class="customizer" id="customizer" aria-label="Personalizar colores">
+  <div class="cz-panel">
+    <h4>Modo</h4>
+    <div class="cz-modes">
+      <button type="button" data-mode="dark">Oscuro</button>
+      <button type="button" data-mode="light">Claro</button>
+    </div>
+    <h4>Color principal</h4>
+    <div class="cz-swatches" id="czSwatches"></div>
+    <h4>Hexadecimal</h4>
+    <div class="cz-hex">
+      <input type="color" id="czPicker" aria-label="Elegir color">
+      <input type="text" id="czHex" maxlength="7" spellcheck="false" aria-label="Código hexadecimal">
+    </div>
+    <button type="button" class="cz-reset" id="czReset">Restablecer</button>
+  </div>
+  <button type="button" class="cz-toggle" id="czToggle" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <span class="cz-label">Personalízame</span>
+  </button>
+</aside>
+
+<!-- Fixed demo pill: shows this template lives on soyangelica.com -->
+<div class="demo-pill">
+  <span class="badge">DEMO</span>
+  <a href="/demos"><span>←</span> Ver más plantillas</a>
+</div>
+
+<a class="wa" href="https://wa.me/5215500000000" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<script>
+// ---------- Reveal on scroll (staggered per parent) ----------
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    el.style.transitionDelay = `${Math.max(0, sibs.indexOf(el)) * 110}ms`;
+    el.classList.add('is-in');
+    revealIO.unobserve(el);
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .js-observe').forEach((el) => revealIO.observe(el));
+
+// ---------- Count-up numbers ----------
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 1600);
+      const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('es-MX') + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    countIO.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
+
+// ---------- Hero parallax ----------
+const heroBg = document.querySelector('[data-parallax]');
+if (heroBg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      heroBg.style.translate = `0 ${Math.min(scrollY, 900) * 0.3}px`;
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+// ---------- Timetable ----------
+const row = (t, c, coach, lvl) => ({ t, c, coach, lvl });
+const week = [
+  [row('07:00', 'Lorem ipsum', 'Coach Name', 'Todos'), row('09:00', 'Dolor sit', 'Coach Name', 'Básico'), row('13:30', 'Amet elit', 'Coach Name', 'Todos'), row('19:00', 'Consectetur', 'Coach Name', 'Medio'), row('20:15', 'Adipiscing', 'Coach Name', 'Todos')],
+  [row('07:00', 'Dolor sit', 'Coach Name', 'Todos'), row('09:00', 'Lorem ipsum', 'Coach Name', 'Medio'), row('19:00', 'Amet elit', 'Coach Name', 'Todos'), row('20:15', 'Consectetur', 'Coach Name', 'Básico')],
+  [row('07:00', 'Lorem ipsum', 'Coach Name', 'Todos'), row('13:30', 'Amet elit', 'Coach Name', 'Todos'), row('19:00', 'Consectetur', 'Coach Name', 'Medio'), row('20:15', 'Adipiscing', 'Coach Name', 'Todos')],
+  [row('07:00', 'Dolor sit', 'Coach Name', 'Todos'), row('09:00', 'Lorem ipsum', 'Coach Name', 'Medio'), row('19:00', 'Amet elit', 'Coach Name', 'Todos'), row('20:15', 'Consectetur', 'Coach Name', 'Básico')],
+  [row('07:00', 'Lorem ipsum', 'Coach Name', 'Todos'), row('13:30', 'Amet elit', 'Coach Name', 'Todos'), row('18:30', 'Consectetur', 'Coach Name', 'Todos')],
+  [row('09:00', 'Lorem ipsum', 'Coach Name', 'Todos'), row('10:30', 'Dolor sit', 'Coach Name', 'Básico'), row('11:30', 'Amet elit', 'Coach Name', 'Todos')],
+];
+const tabs = document.querySelectorAll('.tab');
+const table = document.getElementById('timetable');
+function showDay(i) {
+  tabs.forEach((t) => t.setAttribute('aria-selected', +t.dataset.day === i));
+  table.innerHTML = week[i].map((r) => `<div class="trow"><span class="t">${r.t}</span><span class="c">${r.c}</span><span class="coach">${r.coach}</span><span class="lvl">${r.lvl}</span></div>`).join('');
+}
+tabs.forEach((t) => t.addEventListener('click', () => showDay(+t.dataset.day)));
+const dow = new Date().getDay(); // 0 = Sunday
+showDay(dow === 0 ? 0 : Math.min(dow - 1, 5));
+
+// ---------- BMI calculator ----------
+const ranges = [{ max: 18.5, label: 'Bajo peso' }, { max: 25, label: 'Saludable' }, { max: 30, label: 'Sobrepeso' }, { max: Infinity, label: 'Obesidad' }];
+document.getElementById('bmiForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const w = parseFloat(document.getElementById('weight').value);
+  const h = parseFloat(document.getElementById('height').value) / 100;
+  if (!w || !h || w < 25 || h < 1) return;
+  const bmi = w / (h * h);
+  const idx = ranges.findIndex((r) => bmi < r.max);
+  document.getElementById('bmiNum').textContent = bmi.toFixed(1);
+  document.getElementById('bmiLabel').textContent = ranges[idx].label;
+  document.getElementById('bmiResult').classList.add('on');
+  document.querySelectorAll('#bmiTable .row').forEach((r) => r.classList.toggle('active', +r.dataset.i === idx));
+  // BMI 15–40 mapped onto the bar so the pin matches the color bands
+  const pct = Math.min(100, Math.max(0, ((bmi - 15) / 25) * 100));
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById('pin').style.left = `calc(${pct}% - 2px)`; }));
+});
+
+// ---------- Color customizer (demo only) ----------
+(() => {
+  const DEFAULT = { mode: 'dark', accent: '#EE3224' };
+  const PRESETS = ['#EE3224', '#FF6B00', '#F5B700', '#2DBE60', '#00A8E8', '#3D5AFE', '#8E44EC', '#E91E63'];
+  const root = document.documentElement;
+  const box = document.getElementById('customizer');
+  const toggle = document.getElementById('czToggle');
+  const swatches = document.getElementById('czSwatches');
+  const picker = document.getElementById('czPicker');
+  const hexInput = document.getElementById('czHex');
+  const modeBtns = box.querySelectorAll('.cz-modes button');
+  let state = { ...DEFAULT };
+  try { Object.assign(state, JSON.parse(localStorage.getItem('gymTheme') || '{}')); } catch (e) {}
+
+  const isHex = (v) => /^#([0-9a-f]{6})$/i.test(v);
+  // Pick black or white text so it stays readable on the chosen accent
+  function onColor(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return L > 0.4 ? '#1E1E1E' : '#FFFFFF';
+  }
+  function darken(hex, amt = 0.18) {
+    const n = [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - amt)));
+    return '#' + n.map((v) => v.toString(16).padStart(2, '0')).join('');
+  }
+  function apply() {
+    root.style.setProperty('--red', state.accent);
+    root.style.setProperty('--red-dark', darken(state.accent));
+    root.style.setProperty('--on-accent', onColor(state.accent));
+    document.body.classList.toggle('theme-light', state.mode === 'light');
+    modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === state.mode));
+    swatches.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.hex.toLowerCase() === state.accent.toLowerCase()));
+    picker.value = state.accent;
+    if (document.activeElement !== hexInput) hexInput.value = state.accent.toUpperCase();
+    hexInput.classList.remove('bad');
+    try { localStorage.setItem('gymTheme', JSON.stringify(state)); } catch (e) {}
+  }
+
+  PRESETS.forEach((hex) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.hex = hex; b.style.background = hex; b.setAttribute('aria-label', hex);
+    b.addEventListener('click', () => { state.accent = hex; apply(); });
+    swatches.appendChild(b);
+  });
+  modeBtns.forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; apply(); }));
+  picker.addEventListener('input', () => { state.accent = picker.value; apply(); });
+  hexInput.addEventListener('input', () => {
+    let v = hexInput.value.trim();
+    if (v && v[0] !== '#') v = '#' + v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((c) => c + c).join('');
+    if (isHex(v)) { state.accent = v; apply(); } else { hexInput.classList.add('bad'); }
+  });
+  hexInput.addEventListener('blur', apply);
+  document.getElementById('czReset').addEventListener('click', () => { state = { ...DEFAULT }; apply(); });
+  toggle.addEventListener('click', () => {
+    const open = box.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -8,30 +8,21 @@ type Demo = {
   slug: string;
   palette: string[];
   name: Record<Lang, string>;
-  description: Record<Lang, string>;
   tags: Record<Lang, string[]>;
 };
 
 const copy = {
   es: {
-    title: "Plantillas web para gimnasios",
-    intro:
-      "Demos en vivo, diseñadas y programadas desde cero con HTML, CSS y JavaScript.",
+    title: "Gym templates",
     custom:
       "Todas las plantillas son 100% personalizables: colores, tipografías, fotografías y textos se adaptan a la identidad de tu gym, y podemos agregar, quitar o reordenar secciones según lo que necesites.",
-    tryIt: "Abre cualquier demo y usa el botón",
-    tryIt2: "para probar el modo claro u oscuro y el color de tu marca.",
     cta: "Ver demo en vivo →",
     switchLabel: "Idioma",
   },
   en: {
-    title: "Gym website templates",
-    intro:
-      "Live demos, designed and coded from scratch with HTML, CSS and JavaScript.",
+    title: "Gym templates",
     custom:
       "Every template is 100% customizable: colors, fonts, photos and copy adapt to your gym's brand, and sections can be added, removed or rearranged to fit what you need.",
-    tryIt: "Open any demo and use the",
-    tryIt2: "button to try light or dark mode and your own brand color.",
     cta: "View live demo →",
     switchLabel: "Language",
   },
@@ -42,10 +33,6 @@ const demos: Demo[] = [
     slug: "gym-01",
     palette: ["#1E1E1E", "#F0F0F0", "#EE3224"],
     name: { es: "Iron • Clásica y potente", en: "Iron • Bold & classic" },
-    description: {
-      es: "Tipografía fuerte, íconos animados, horario semanal y calculadora de IMC.",
-      en: "Strong typography, animated line icons, weekly schedule and a BMI calculator.",
-    },
     tags: {
       es: ["Modo claro / oscuro", "IMC", "Horarios"],
       en: ["Dark / Light", "BMI", "Schedule"],
@@ -58,10 +45,6 @@ const demos: Demo[] = [
       es: "Shape • Enérgica y diagonal",
       en: "Shape • Energetic & diagonal",
     },
-    description: {
-      es: "Formas diagonales, puntos interactivos en la portada, emojis 3D y carrusel de clases.",
-      en: "Diagonal shapes, interactive hotspots on the hero, 3D emojis and a classes carousel.",
-    },
     tags: {
       es: ["Puntos interactivos", "Carrusel", "Efectos al scroll"],
       en: ["Hotspots", "Carousel", "Scroll effects"],
@@ -71,10 +54,6 @@ const demos: Demo[] = [
     slug: "gym-03",
     palette: ["#12131A", "#201C3F", "#20AD96"],
     name: { es: "Coach • Oscura y moderna", en: "Coach • Dark & modern" },
-    description: {
-      es: "Slider a pantalla completa, clases con filtros y una sección estilo app para reservar.",
-      en: "Full-screen hero slider, filterable classes grid and an app-style booking section.",
-    },
     tags: {
       es: ["Slider", "Filtros", "Mockup de app"],
       en: ["Slider", "Filters", "App mockup"],
@@ -154,13 +133,7 @@ const Demos = () => {
         <h1 className="text-left text-2xl md:text-5xl font-bold md:font-normal mb-4 text-teal">
           {t.title}
         </h1>
-        <div className="text-lg text-left max-w-3xl space-y-3">
-          <p>{t.intro}</p>
-          <p>{t.custom}</p>
-          <p>
-            {t.tryIt} <strong>Personalízame</strong> {t.tryIt2}
-          </p>
-        </div>
+        <p className="text-lg text-left max-w-3xl">{t.custom}</p>
       </div>
 
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 pb-20">
@@ -203,7 +176,6 @@ const Demos = () => {
                   ))}
                 </div>
               </div>
-              <p className="text-lg">{demo.description[lang]}</p>
               <ul className="flex flex-wrap gap-2 mt-3">
                 {demo.tags[lang].map((tag) => (
                   <li

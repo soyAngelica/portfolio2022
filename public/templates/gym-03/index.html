@@ -138,7 +138,7 @@ section{position:relative;padding:110px 0}
 .checklist{list-style:none;margin:24px 0 38px;display:grid;gap:12px}
 .checklist li{display:flex;gap:14px;align-items:flex-start;color:var(--title);font-weight:500}
 .checklist li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320AD96' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:none}
-@media (max-width:960px){.learn-grid{grid-template-columns:1fr}.learn-visual{height:460px}}
+@media (max-width:960px){.learn-grid{grid-template-columns:minmax(0,1fr)}.learn-visual{height:460px}}
 
 /* ---------- Classes grid ---------- */
 .classes{background:var(--bg)}
@@ -165,7 +165,7 @@ section{position:relative;padding:110px 0}
 .card-meta span{display:inline-flex;align-items:center;gap:6px}
 .card-meta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:960px){.class-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.class-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.class-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- App / booking promo with CSS phones ---------- */
 .promo{background:linear-gradient(120deg,var(--promo-from),var(--promo-to));overflow:hidden}
@@ -197,7 +197,7 @@ section{position:relative;padding:110px 0}
 .scr-light h6{font-size:19px;line-height:1.2;color:#1C1E27}
 .scr-light h6 em{font-style:normal;color:var(--red)}
 .scr-light p{font-size:10px;color:#777;margin:6px 0 12px}
-@media (max-width:960px){.promo-grid{grid-template-columns:1fr}.phones{height:520px}}
+@media (max-width:960px){.promo-grid{grid-template-columns:minmax(0,1fr)}.phones{height:520px}}
 @media (max-width:560px){.phone{width:200px;height:410px}.p2{left:36%}}
 
 /* ---------- Pricing ---------- */
@@ -215,7 +215,7 @@ section{position:relative;padding:110px 0}
 .plan.featured li::before{color:var(--on-accent)}
 .plan.featured .btn{background:var(--on-accent);border-color:var(--on-accent);color:var(--red)}
 .plan .pop{position:absolute;right:-38px;top:22px;transform:rotate(45deg);background:var(--gold);color:#2b2100;font-size:12px;font-weight:600;padding:4px 44px}
-@media (max-width:960px){.plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+@media (max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto}}
 
 /* ---------- BMI ---------- */
 .bmi{background:var(--bg-2)}
@@ -235,7 +235,7 @@ section{position:relative;padding:110px 0}
 .gauge i{position:absolute;top:-8px;left:0;width:4px;height:24px;border-radius:2px;background:var(--title);transition:left 1s cubic-bezier(.2,.8,.2,1)}
 .scale-lbl{display:flex;justify-content:space-between;font-size:12px;margin-top:8px}
 .bmi-note{font-size:13px;margin-top:16px;opacity:.8}
-@media (max-width:960px){.bmi-grid{grid-template-columns:1fr}}
+@media (max-width:960px){.bmi-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Call-out ---------- */
 .callout{text-align:center;overflow:hidden}
@@ -257,7 +257,7 @@ section{position:relative;padding:110px 0}
 .map{min-height:420px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
 body.theme-light .map iframe{filter:grayscale(.6)}
-@media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:960px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--bg);border-top:1px solid var(--line);font-size:14px;padding:30px 0 100px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--title);text-decoration:none}
@@ -306,6 +306,9 @@ footer a{color:var(--title);text-decoration:none}
 
 /* Preview mode (used by the thumbnails on soyangelica.com/demos) */
 html.is-preview .customizer,html.is-preview .demo-pill,html.is-preview .wa,html.is-preview .scroll-progress{display:none!important}
+
+/* Never allow sideways scrolling on small screens */
+html,body{overflow-x:clip;max-width:100%}
 </style>
 <script>if(new URLSearchParams(location.search).has("preview"))document.documentElement.classList.add("is-preview");</script>
 </head>

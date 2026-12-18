@@ -132,7 +132,7 @@ section{position:relative;padding:110px 0}
 .hero-card small{font-size:13px}
 .hero-card .ic{width:46px;height:46px;background:var(--red);color:var(--on-accent);display:grid;place-items:center;transform:skewX(-10deg)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media (max-width:960px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-visual{height:460px}}
+@media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}.hero-visual{height:460px}}
 
 /* ---------- About 1 ---------- */
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
@@ -147,7 +147,7 @@ section{position:relative;padding:110px 0}
 .feature-list li:hover .ic{background:var(--red);color:var(--on-accent)}
 .feature-list svg{width:26px;height:26px;transform:skewX(10deg);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .feature-list h4{font-size:18px;margin-bottom:2px}
-@media (max-width:960px){.about-grid{grid-template-columns:1fr}.collage{height:420px}}
+@media (max-width:960px){.about-grid{grid-template-columns:minmax(0,1fr)}.collage{height:420px}}
 
 /* ---------- Diagonal counters band ---------- */
 .band{padding:60px 0 90px;overflow:hidden}
@@ -193,7 +193,7 @@ section{position:relative;padding:110px 0}
 .service h3{font-size:20px;margin-bottom:10px;transition:color .4s}
 .service:hover h3,.service:hover .num{color:var(--on-accent)}
 @media (max-width:1000px){.service-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.service-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.service-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Pricing ---------- */
 .pricing{background:var(--bg-soft);overflow:hidden}
@@ -211,7 +211,7 @@ section{position:relative;padding:110px 0}
 .plan.featured .plan-head,.plan.featured .plan-head h3{color:var(--on-accent)}
 .plan ul{list-style:none;margin:18px 34px 30px}
 .plan li{padding:11px 0;border-bottom:1px dashed var(--line)}
-@media (max-width:960px){.plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}.plan.featured{transform:none}}
+@media (max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto}.plan.featured{transform:none}}
 
 /* ---------- Schedule ---------- */
 .days{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
@@ -247,7 +247,7 @@ section{position:relative;padding:110px 0}
 .bmi-table .row.head{background:var(--red);color:var(--on-accent);font-weight:600}
 .bmi-table .row.active{background:#2d2d2d;color:#fff;box-shadow:inset 4px 0 0 var(--red)}
 .bmi-note{font-size:13px;color:#8a8a8a;margin-top:14px}
-@media (max-width:960px){.bmi-grid{grid-template-columns:1fr}}
+@media (max-width:960px){.bmi-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Coaches ---------- */
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
@@ -260,7 +260,7 @@ section{position:relative;padding:110px 0}
 .coach h3{font-size:20px}
 .coach p{color:var(--red);font-weight:500;font-size:14px}
 @media (max-width:960px){.team{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.team{grid-template-columns:1fr}}
+@media (max-width:560px){.team{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Contact + footer ---------- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:stretch}
@@ -271,7 +271,7 @@ section{position:relative;padding:110px 0}
 .info-card h4{font-size:16px}
 .map{min-height:440px;box-shadow:var(--shadow);overflow:hidden;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
 .map iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(.7)}
-@media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:960px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 .cta{position:relative;background:var(--red);color:var(--on-accent);padding:64px 0;overflow:hidden}
 .cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .cta h2{color:var(--on-accent);font-size:clamp(26px,3.4vw,40px);font-weight:800;max-width:640px}
@@ -357,7 +357,7 @@ body.theme-dark .plan.featured .plan-head{background:var(--red)}
 .chip .emo,.chip .emo-txt{width:44px;height:44px;flex:none;font-size:38px;transition:transform .4s}
 .chip:hover .emo,.chip:hover .emo-txt{transform:rotate(-10deg) scale(1.12)}
 @media (max-width:960px){.poster{height:480px}}
-@media (max-width:560px){.chips{grid-template-columns:1fr}}
+@media (max-width:560px){.chips{grid-template-columns:minmax(0,1fr)}}
 
 /* Straight counters band */
 .band{background:var(--dark);padding:70px 0;position:relative;overflow:hidden}
@@ -385,7 +385,7 @@ body.theme-dark .plan.featured .plan-head{background:var(--red)}
 .svc-grid:hover .svc.hot:not(:hover) .btn::before,.svc-grid:hover .svc.hot:not(:hover) .btn::after{background:var(--red)}
 .svc-grid:hover .svc.hot:not(:hover) .btn{color:var(--on-accent)}
 @media (max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr;row-gap:40px}}
-@media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* Classes carousel */
 .classes{background:var(--bg-soft);overflow:hidden}
@@ -415,6 +415,9 @@ body.theme-dark .plan.featured .plan-head{background:var(--red)}
 
 /* Preview mode (used by the thumbnails on soyangelica.com/demos) */
 html.is-preview .customizer,html.is-preview .demo-pill,html.is-preview .wa,html.is-preview .scroll-progress{display:none!important}
+
+/* Never allow sideways scrolling on small screens */
+html,body{overflow-x:clip;max-width:100%}
 </style>
 <script>if(new URLSearchParams(location.search).has("preview"))document.documentElement.classList.add("is-preview");</script>
 </head>
